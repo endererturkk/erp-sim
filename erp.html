@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>ERP Stock System</title>
+    <style>
+        body { font-family: Arial; margin: 40px; }
+        #loginBox, #erpBox { border: 1px solid #ccc; padding: 20px; width: 300px; }
+        #erpBox { display: none; }
+        .low { color: red; font-weight: bold; }
+        .ok { color: green; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<h2>ERP Login</h2>
+<div id="loginBox">
+    <input type="text" id="username" placeholder="Username"><br><br>
+    <input type="password" id="password" placeholder="Password"><br><br>
+    <button onclick="login()">Login</button>
+    <div id="loginError" style="color:red;"></div>
+</div>
+
+<div id="erpBox">
+    <h2>Stock Check</h2>
+    <input type="text" id="productInput" placeholder="Enter Product Name"><br><br>
+    <button onclick="checkStock()">Check Stock</button>
+    <br><br>
+    <div>Stock Quantity: <span id="stockValue">-</span></div>
+    <div id="stockStatus"></div>
+</div>
+
+<script>
+function login() {
+    var user = document.getElementById("username").value;
+    var pass = document.getElementById("password").value;
+
+    if(user === "admin" && pass === "1234") {
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("erpBox").style.display = "block";
+    } else {
+        document.getElementById("loginError").innerText = "Invalid credentials!";
+    }
+}
+
+function checkStock() {
+    var product = document.getElementById("productInput").value;
+    var stock = 0;
+
+    // Mock stock values
+    if(product === "Mouse") {
+        stock = 8;
+    } else if(product === "Keyboard") {
+        stock = 25;
+    } else if(product === "Monitor") {
+        stock = 3;
+    } else {
+        stock = 15;
+    }
+
+    document.getElementById("stockValue").innerText = stock;
+
+    if(stock < 10) {
+        document.getElementById("stockStatus").innerHTML = "<span class='low'>LOW STOCK</span>";
+    } else {
+        document.getElementById("stockStatus").innerHTML = "<span class='ok'>STOCK OK</span>";
+    }
+}
+</script>
+
+</body>
+</html>
